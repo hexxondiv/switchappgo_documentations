@@ -1,0 +1,15 @@
+docker run -d \
+  --name switchapp-sqlserver \
+  -e ACCEPT_EULA=Y \
+  -e MSSQL_SA_PASSWORD=DevPass2024@SwitchApp \
+  -e MSSQL_PID=Developer \
+  -v sql_data:/var/opt/mssql \
+  -p 1433:1433 \
+  mcr.microsoft.com/mssql/server:2022-latest
+  
+  
+cloudflared tunnel --url = "http://localhost:5004"
+
+docker compose up -d --build merchant.webapi identity-server.webapi webhooks.webapi hosted-links.webapi switchapp-sqlserver merchant-session-server.webapi merchant-pricing-cache-server.webapi merchant-directcardcharge-cache-server.webapi merchant-apicache-server.webapi
+
+
