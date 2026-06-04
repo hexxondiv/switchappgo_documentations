@@ -10,6 +10,29 @@ docker run -d \
   
 cloudflared tunnel --url = "http://localhost:5004"
 
+#Docker up Normal
+docker compose up -d merchant.webapi identity-server.webapi webhooks.webapi hosted-links.webapi switchapp-sqlserver merchant-session-server.webapi merchant-pricing-cache-server.webapi merchant-directcardcharge-cache-server.webapi merchant-apicache-server.webapi
+
+#Docker up with build
 docker compose up -d --build merchant.webapi identity-server.webapi webhooks.webapi hosted-links.webapi switchapp-sqlserver merchant-session-server.webapi merchant-pricing-cache-server.webapi merchant-directcardcharge-cache-server.webapi merchant-apicache-server.webapi
 
 
+[10:11 AM, 5/21/2026] Chukwuma Dev: {
+  "id": "3cdff2dc-083b-492a-ba2a-1c5d0dc1f934",
+  "secondaryPrefix": "58",
+  "primaryPrefixId": "79efea32-21f1-43fe-a9b9-ca5989ede173",
+  "primaryPrefixCode": "954",
+  "organizationId": "880432b0-2df4-11f1-9999-0214de0002b0",
+  "alias": "SwitchApp",
+  "organizationName": "SwitchApp Tech Solutions Ltd",
+  "organizationIsActive": "active",
+  "settlementWalletId": "becd7456-4e9f-11f1-9999-0214de0002b0",
+  "settlementAccountNumber": "9710443965",
+  "checkoutTypeId": "b7f4810a-fbed-4c74-bae5-34bc2971d061",
+  "checkoutTypeCode": "GENERIC",
+  "checkoutTypeName": "Generic Checkout Type",
+  "disbursementFrequency": null,
+  "autoReversalForAmountMismatch": true,
+  "createdAt": "2026-05-13T08:14:04.778711Z"
+}
+[10:12 AM, 5/21/2026] Chukwuma Dev: Secret Key: BSK-HLpgJR5szmBpz0IzrqCOOX9YQqZBwzy4RklVlmH8QgayQi2I0y7zX6JHCcHOKcGv8CNiJ3itzSux

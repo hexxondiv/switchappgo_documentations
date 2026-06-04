@@ -44,12 +44,11 @@ Do not commit provider credentials. Set these through environment variables, use
 | `SWITCHAPP_EMBEDLY_STAGING_PREFIX_MAPPING_ID` | Checkout organization prefix mapping ID; maps to SwitchApp encryption key slots until provider-specific columns exist. |
 | `SWITCHAPP_EMBEDLY_STAGING_SOURCE_ACCOUNT_NUMBER` | Optional source wallet account number for payout staging. |
 | `SWITCHAPP_EMBEDLY_STAGING_SOURCE_ACCOUNT_NAME` | Optional source wallet account name for payout staging. |
-| `SWITCHAPP_EMBEDLY_STAGING_NGN_CURRENCY_ID` | Sterling/Embedly provider currency ID for NGN payout requests. |
 | `SWITCHAPP_EMBEDLY_STAGING_PAYOUT_STATUS` | Optional staging-only payout simulator status; production requests omit this value. |
 | `SWITCHAPP_EMBEDLY_STAGING_MERCHANT_NAME` | Optional display name for seeded Sterling/Embedly wallet details. |
 | `SWITCHAPP_EMBEDLY_IS_SWAPP_ENABLED` | Optional rollout switch for seeded databases. Defaults to `false`; set to `true` only for staging/pilot environments where Embedly should appear in supported gateway APIs. |
 
-Production credentials remain blank from seed data and must be populated through secure runtime/database configuration after Sterling/Embedly production onboarding.
+Production credentials remain blank from seed data and must be populated through secure runtime/database configuration after Sterling/Embedly production onboarding. Sterling/Embedly NGN currency ids are stored on the `SwAppPaymentGateways` row in `LiveModeApiCurrencyId` and `TestModeApiCurrencyId`; they are not read from environment variables.
 
 ## Dependencies
 - WS1 contract outputs.

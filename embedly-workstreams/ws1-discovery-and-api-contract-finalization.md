@@ -181,7 +181,7 @@ Inbound webhooks:
 | WS1-Q6 | Confirm whether webhook signing secret is always API key or can be a separate dashboard secret. | Sterling/Embedly | WS5 |
 | WS1-Q7 | Confirm checkout wallet create behavior when the same `invoiceReference` is reused after expiry or successful payment. | Engineering + Sterling/Embedly | WS4 |
 | WS1-Q8 | Confirm checkout list query parameters for pagination/filtering. | Sterling/Embedly | WS4 support tooling |
-| WS1-Q9 | Confirm currency ID for NGN in staging and production. Staging source wallet lookup for `9710027601` returned NGN `currencyId` `fd5e474d-bb42-4db1-ab74-e8d2a01047e9`; production still requires confirmation. | Engineering + Sterling/Embedly | WS2/WS3 |
+| WS1-Q9 | Confirm currency ID for NGN in staging and production. Staging source wallet lookup for `9710027601` returned NGN `currencyId` `fd5e474d-bb42-4db1-ab74-e8d2a01047e9`; production NGN `currencyId` is stored on the Embedly payment gateway row as `LiveModeApiCurrencyId`. | Engineering + Sterling/Embedly | WS2/WS3 |
 | WS1-Q10 | Confirm source wallet provisioning path and whether SwitchApp must create customers/wallets or receive pre-provisioned organization wallets. | Product/Ops + Sterling/Embedly | WS2/WS3 |
 
 ## Production Readiness Assumptions

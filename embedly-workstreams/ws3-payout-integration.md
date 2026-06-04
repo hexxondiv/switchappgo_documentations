@@ -1,7 +1,7 @@
 # WS3: Payout Integration
 
 ## Status
-Mostly implemented for Sterling/Embedly local NGN payouts.
+Code-complete for Sterling/Embedly local NGN payouts. Staging credential-backed execution remains pending.
 
 Implemented code paths:
 - Bank list: `GET /api/Payout/banks` mapped to `ViewBankDetailDto`.
@@ -11,14 +11,17 @@ Implemented code paths:
 
 Conservative limits:
 - Only Nigeria/NGN local bank payouts are enabled.
-- International, inter-merchant, fee, FX, and non-payout APIs remain explicitly unsupported.
+- International, inter-merchant, FX, and non-payout APIs remain explicitly unsupported.
 - Transfer submit success maps to `queued`; final success/failure must come from requery/webhook reconciliation.
 - Runtime validation requires API key, source account number/name, NGN `currencyId`, destination details, positive amount, and immutable SwitchApp reference before submitting a payout.
+- Provider wrapper mapping now honours explicit `succeeded`/`success` business failure flags even when the HTTP/status code is 2xx.
+- Live pending payout housekeeping now requeries queued payouts and applies terminal success/failure states when webhooks are delayed or missed.
+- Transfer submit response parsing accepts either a scalar provider reference or an object payload; SwitchApp keeps `BankTransferResponseDto.Reference` as the immutable SwitchApp payout reference and stores provider references in `Id`/gateway transfer fields for later webhook matching and requery.
 
 Staging env created locally at `.local/embedly-staging.env` with:
 - `SWITCHAPP_EMBEDLY_STAGING_SOURCE_ACCOUNT_NUMBER=9710027601`
 - `SWITCHAPP_EMBEDLY_STAGING_SOURCE_ACCOUNT_NAME=SwitchApp`
-- `SWITCHAPP_EMBEDLY_STAGING_NGN_CURRENCY_ID=fd5e474d-bb42-4db1-ab74-e8d2a01047e9`
+- Sterling/Embedly NGN currency ids are stored on the `SwAppPaymentGateways` row (`LiveModeApiCurrencyId` / `TestModeApiCurrencyId`) and injected through gateway resolution.
 
 The local staging env file is outside the nested git repositories and has owner-only permissions. Do not commit provider secrets.
 
@@ -38,8 +41,14 @@ Enable payout operations through Embedly with resilient status updates.
 
 ## Deliverables
 - Functional payout adapter in Embedly service
-- Tests for success/failure/requery paths
+- Focused tests for provider wrapper success/failure mapping, transfer submit parsing, and payout status normalization
 - Mapping documentation
+
+## Mapping
+- `GET /api/Payout/banks`: `bankCode`/`bankName` -> `ViewBankDetailDto.BankCode`/`BankName`.
+- `POST /api/Payout/name-enquiry`: account name/number and destination bank code -> `ResolveBankAccountResponseDto`.
+- `POST /api/Payout/inter-bank-transfer`: SwitchApp payout reference -> `customerTransactionReference`; provider `id`/`transactionReference`/`transactionRef` -> `BankTransferResponseDto.Id`; status is `queued` until requery/webhook reconciliation.
+- `GET /api/Payout/status/{transactionRef}`: provider status maps to `success`, `failed`, `otp`, or `queued`; provider refs/session id/account details are carried onto `BankTransferResponseDto` for reconciliation.
 
 ## Dependencies
 - WS1 and WS2 completion.
